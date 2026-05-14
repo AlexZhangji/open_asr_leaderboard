@@ -80,7 +80,7 @@ def main(args):
     print(f"Model loaded in {time.time()-t0:.1f}s")
 
     dataset = data_utils.load_data(args)
-    dataset = data_utils.prepare_data(dataset)
+    dataset = data_utils.prepare_data(dataset, sampling_rate=24000)
     if args.max_eval_samples is not None and args.max_eval_samples > 0:
         print(f"Subsampling to first {args.max_eval_samples} samples (smoke test)")
         if args.streaming:
